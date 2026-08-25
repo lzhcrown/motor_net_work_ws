@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# PyTorch
+*.pt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.marscode/
+
+# Logs
+logs/
+log_tensor/
+src/logs/
+src/log_tensor/
+
+# All data folders
+src/data/
+src/test_data/
+test_results*/
+src/test_results*/
+src/test_data_*/
+src/test_results_*/
+
+# ROS
+build/
+devel/
+.catkin_workspace
+install/
+
+# Model folders
+model/
+src/old/
+
+# OS
+.DS_Store
+Thumbs.db
+*~
+.~lock.*
+
+# Credentials
+.env
+*.key
+credentials.json
+
+# Scaler
+scaler.pkl
+
+# Chinese named files
+*使用_data/
+*临时工具说明.txt

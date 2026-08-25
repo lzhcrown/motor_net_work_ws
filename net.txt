@@ -1,0 +1,39 @@
+# pip install torch numpy matplotlib
+import torch, numpy as np, matplotlib.pyplot as plt
+
+# 1. 生成假的“电机电流 I → 转矩 T”曲线
+#    T = k*I + noise，k=0.8 Nm/A
+I_np = np.linspace(0, 10, 100)          # 电流 0~10 A
+T_np = 0.8 * I_np + 0.2 * np.random.randn(100)   # 带噪声
+
+I = torch.tensor(I_np, dtype=torch.float32).unsqueeze(1)  # shape (100,1)
+T = torch.tensor(T_np, dtype=torch.float32).unsqueeze(1)
+
+# 2. 微型网络：1 维输入 → 4 维隐藏 → 1 维输出
+net = torch.nn.Sequential(
+        torch.nn.Linear(1, 4),
+        torch.nn.Tanh(),
+        torch.nn.Linear(4, 1)
+      )
+
+opt = torch.optim.Adam(net.parameters(), lr=0.05)
+loss_fn = torch.nn.MSELoss()
+
+# 3. 训练 500 步
+for epoch in range(501):
+    pred = net(I)
+    loss = loss_fn(pred, T)
+
+    opt.zero_grad(); loss.backward(); opt.step()
+    if epoch % 100 == 0:
+        print(f"epoch {epoch:3d}  loss={loss.item():.4f}")
+
+# 4. 可视化
+plt.scatter(I_np, T_np, s=8, label='data')
+with torch.no_grad():
+    plt.plot(I_np, net(I).numpy(), 'r', label='NN')
+plt.xlabel('Current (A)'); plt.ylabel('Torque (Nm)'); plt.legend(); plt.show()
+
+# 5. 推理示例
+test_I = torch.tensor([[5.0]])
+print("电流 5 A 时，估计转矩 =", net(test_I).item(), "Nm")
