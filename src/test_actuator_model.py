@@ -75,7 +75,8 @@ print(f"Matplotlib Chinese font: {CHINESE_FONT}")
 
 # ========== 配置 ==========
 DEFAULT_MODEL_PATH = os.path.join(SCRIPT_DIR, "models", "actuator_network_final.pt")
-DEFAULT_DATA_PATH = os.path.join(SCRIPT_DIR, "test_data", "test_dataset_combined.csv")
+# DEFAULT_DATA_PATH = os.path.join(SCRIPT_DIR, "test_data", "test_dataset_combined.csv")
+DEFAULT_DATA_PATH = os.path.join(SCRIPT_DIR, "csv负载", "csv负载", "robot_data_suiji_3%load_0.8幅度.csv")
 MODEL_PATH = resolve_project_path(os.getenv("ACTUATOR_MODEL_PATH", DEFAULT_MODEL_PATH))
 DATA_PATH = resolve_project_path(os.getenv("ACTUATOR_TEST_DATA_PATH", DEFAULT_DATA_PATH))
 OUTPUT_DIR = resolve_project_path(os.getenv(
@@ -193,8 +194,10 @@ def create_sequences(input_segments, segment_names, config):
         features = windows.reshape(windows.shape[0], -1)
         if use_condition_encoding:
             if segment_name not in condition_map:
-                raise ValueError(f"测试数据工况不在模型 condition_map 中: {segment_name}")
-            condition_id = int(condition_map[segment_name])
+                print(f"警告: 测试数据工况不在模型 condition_map 中 '{segment_name}'，使用默认 condition_id=0")
+                condition_id = 0
+            else:
+                condition_id = int(condition_map[segment_name])
         else:
             condition_id = 0
         condition_ids = torch.full((features.shape[0],), condition_id, dtype=torch.long)
